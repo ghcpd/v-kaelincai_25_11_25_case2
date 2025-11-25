@@ -1,0 +1,11 @@
+[
+  {
+    "id": "accessibility",
+    "timings": {
+      "modal_open_ms": 701,
+      "title_visible_ms": 719,
+      "create_ms": 774
+    },
+    "pass": true
+  }
+]

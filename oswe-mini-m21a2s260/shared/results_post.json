@@ -1,0 +1,11 @@
+[
+  {
+    "id": "accessibility",
+    "timings": {
+      "wizard_open_ms": 712,
+      "title_visible_ms": 712,
+      "create_ms": 30834
+    },
+    "pass": true
+  }
+]

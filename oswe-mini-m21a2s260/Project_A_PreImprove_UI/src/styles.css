@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; padding: 20px }
+.modal { position: fixed; left:0; right:0; top:0; bottom:0; background: rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center }
+.modal.hidden { display:none }
+.modal-content { background: #fff; padding: 20px; width: 600px; max-height: 80vh; overflow:auto }
+label{display:block; margin-top:12px}
+input{width:100%; padding:6px}

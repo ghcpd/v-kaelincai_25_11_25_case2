@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+~$*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual envs
+.venv/
+venv/
+.env/
+
+# Logs
+*.log
+logs/
+
+# Test artifacts
+htmlcov/
+.coverage*
+
+
+# VS Code
+.vscode/
+
+# Misc
+*.bak
+*.old
