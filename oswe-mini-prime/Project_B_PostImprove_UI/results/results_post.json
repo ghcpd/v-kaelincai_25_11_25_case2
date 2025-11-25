@@ -1,0 +1,111 @@
+{
+  "normal": {
+    "tags_present_on_load": false,
+    "attachments_present_on_load": false,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "log",
+        "text": "wizard.js: init"
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_first_normal_1764053735618.png",
+    "assignee_loaded": false,
+    "a11y_wizard_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "tags_loaded_lazy": true,
+    "attachments_loaded_lazy": false,
+    "screenshot_step3": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_step3_normal_1764053776226.png",
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_final_normal_1764053776539.png",
+    "status_text": ""
+  },
+  "heavy_data": {
+    "tags_present_on_load": false,
+    "attachments_present_on_load": false,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "log",
+        "text": "wizard.js: init"
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_first_heavy_data_1764053779641.png",
+    "assignee_loaded": false,
+    "a11y_wizard_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "tags_loaded_lazy": true,
+    "attachments_loaded_lazy": false,
+    "screenshot_step3": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_step3_heavy_data_1764053820223.png",
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_final_heavy_data_1764053820725.png",
+    "status_text": ""
+  },
+  "slow_network": {
+    "tags_present_on_load": false,
+    "attachments_present_on_load": false,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "log",
+        "text": "wizard.js: init"
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_first_slow_network_1764053823752.png",
+    "assignee_loaded": false,
+    "a11y_wizard_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "tags_loaded_lazy": false,
+    "attachments_loaded_lazy": false,
+    "screenshot_step3": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_step3_slow_network_1764053864289.png",
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_final_slow_network_1764053865572.png",
+    "status_text": ""
+  },
+  "malformed_inputs": {
+    "tags_present_on_load": false,
+    "attachments_present_on_load": false,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "log",
+        "text": "wizard.js: init"
+      },
+      {
+        "type": "warning",
+        "text": "The specified value \"not-a-date\" does not conform to the required format, \"yyyy-MM-dd\"."
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_first_malformed_inputs_1764053868596.png",
+    "assignee_loaded": false,
+    "a11y_wizard_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "tags_loaded_lazy": true,
+    "attachments_loaded_lazy": false,
+    "screenshot_step3": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_step3_malformed_inputs_1764053879089.png",
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_final_malformed_inputs_1764053879393.png",
+    "status_text": ""
+  },
+  "accessibility": {
+    "tags_present_on_load": false,
+    "attachments_present_on_load": false,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "log",
+        "text": "wizard.js: init"
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_first_accessibility_1764053882415.png",
+    "assignee_loaded": false,
+    "a11y_wizard_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "tags_loaded_lazy": true,
+    "attachments_loaded_lazy": false,
+    "screenshot_step3": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_step3_accessibility_1764053922908.png",
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-46\\test_post_improvement0\\post_final_accessibility_1764053923243.png",
+    "status_text": ""
+  }
+}

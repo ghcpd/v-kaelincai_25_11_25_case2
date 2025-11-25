@@ -1,0 +1,37 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+*/.venv/
+
+# Pytest / coverage artifacts
+.pytest_cache/
+*/.pytest_cache/
+.coverage
+htmlcov/
+
+# Playwright downloads
+ms-playwright/
+playwright/.cache/
+
+
+# Generated server stdout/err
+*.log
+*.sqlite3
+
+# IDE folders
+.vscode/
+.idea/
