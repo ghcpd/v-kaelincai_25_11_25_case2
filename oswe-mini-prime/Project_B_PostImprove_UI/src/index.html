@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project B - Post-Improvement (Wizard)</title>
+  <link rel="stylesheet" href="styles.improved.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Create Task (Post-Improvement)</h1>
+    <button id="openWizard">Create Task</button>
+    <div id="status" aria-live="polite"></div>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div id="wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle" tabindex="-1">
+      <h2 id="wizardTitle">Create Task - Step 1 of 3</h2>
+      <div id="wizardBody">
+        <div class="step" data-step="1">
+          <label for="title">Title</label>
+          <input id="title" type="text" aria-label="Title" />
+          <label for="due">Due Date</label>
+          <input id="due" type="date" aria-label="Due date" />
+          <div class="step-actions">
+            <button id="nextToAssign">Next</button>
+          </div>
+        </div>
+
+        <div class="step hidden" data-step="2">
+          <h3>Assign</h3>
+          <select id="assignee" aria-label="Assignee"></select>
+          <div class="step-actions">
+            <button id="backToMeta">Back</button>
+            <button id="nextToAttach">Next</button>
+          </div>
+        </div>
+
+        <div class="step hidden" data-step="3">
+          <h3>Attachments & Tags</h3>
+          <div id="attachments" class="placeholder">(not loaded)</div>
+          <div id="tags" class="placeholder">(not loaded)</div>
+          <div class="step-actions">
+            <button id="backToAssign">Back</button>
+            <button id="create">Create</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script src="wizard.js"></script>
+</body>
+</html>

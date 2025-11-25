@@ -1,0 +1,42 @@
+[ 
+  {
+    "id": "normal",
+    "description": "Typical user creates a task with title, assignee, and due date",
+    "input": {"title": "Write documentation","assignee": "alice@example.com","due_date": "2025-12-10","tags": ["docs","api"],"attachments": []},
+    "env": {"latency_ms": 20, "dataset_size": "small"},
+    "expected": {"modal_load_ms": "<=400","title_visible": true, "task_create_success": true},
+    "pass_criteria": "modal_load_ms reduced >=30% and time_to_create reduced >=20%"
+  },
+  {
+    "id": "heavy_data",
+    "description": "Lots of tags and large attachments to test lazy loading",
+    "input": {"title": "Release v1.2.3","assignee": "bob@example.com","due_date": "2025-12-15","tags": ["release","hotfix","team:ops","priority:high"],"attachments": ["large1.bin","large2.bin","large3.bin"]},
+    "env": {"latency_ms": 200, "dataset_size": "large"},
+    "expected": {"modal_load_ms": "<=700","title_visible": true, "tags_loaded_lazy": true},
+    "pass_criteria": "lazy-loading observed; modal load reduced >=30%"
+  },
+  {
+    "id": "slow_network",
+    "description": "High network latency to verify perceived performance improvements",
+    "input": {"title": "Test network","assignee": "carol@example.com","due_date": "2025-11-28","tags": ["net","test"],"attachments": []},
+    "env": {"latency_ms": 1000, "dataset_size": "small"},
+    "expected": {"modal_load_ms": "<=1200","title_visible": true},
+    "pass_criteria": "perceived initial latency reduced; tags load delayed until after first step"
+  },
+  {
+    "id": "malformed_inputs",
+    "description": "Missing required fields and wrong types",
+    "input": {"title": null,"assignee": 12345,"due_date": "not-a-date","tags": [],"attachments": []},
+    "env": {"latency_ms": 30, "dataset_size": "small"},
+    "expected": {"modal_load_ms": "<=400","validation_errors": 3},
+    "pass_criteria": "validation messages appear and UI doesn't crash"
+  },
+  {
+    "id": "accessibility",
+    "description": "Keyboard navigation and ARIA checks",
+    "input": {"title": "A11y test","assignee": "dave@example.com","due_date": "2025-12-01","tags": [],"attachments": []},
+    "env": {"latency_ms": 50, "dataset_size": "small"},
+    "expected": {"modal_load_ms": "<=400","first_field_focusable": true},
+    "pass_criteria": "title/due date keyboard accessible and ARIA roles present"
+  }
+]

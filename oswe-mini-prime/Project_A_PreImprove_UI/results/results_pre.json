@@ -1,0 +1,87 @@
+{
+  "normal": {
+    "tags_present_on_load": true,
+    "demo_timings": {},
+    "console_logs": [],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_first_normal_1764053689756.png",
+    "title_visible_bool": false,
+    "modal_load_ms": 4,
+    "a11y_modal_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "demo_timings_after_submit": {
+      "submitClicked": 3080.5
+    },
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_final_normal_1764053690260.png",
+    "status_text": ""
+  },
+  "heavy_data": {
+    "tags_present_on_load": true,
+    "demo_timings": {},
+    "console_logs": [],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_first_heavy_data_1764053693300.png",
+    "title_visible_bool": false,
+    "modal_load_ms": 3,
+    "a11y_modal_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "demo_timings_after_submit": {
+      "submitClicked": 2893.399999976158
+    },
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_final_heavy_data_1764053693894.png",
+    "status_text": ""
+  },
+  "slow_network": {
+    "tags_present_on_load": true,
+    "demo_timings": {},
+    "console_logs": [],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_first_slow_network_1764053696924.png",
+    "title_visible_bool": false,
+    "modal_load_ms": 4,
+    "a11y_modal_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "demo_timings_after_submit": {
+      "submitClicked": 2912.099999964237
+    },
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_final_slow_network_1764053698326.png",
+    "status_text": ""
+  },
+  "malformed_inputs": {
+    "tags_present_on_load": true,
+    "demo_timings": {},
+    "console_logs": [
+      {
+        "type": "warning",
+        "text": "The specified value \"not-a-date\" does not conform to the required format, \"yyyy-MM-dd\"."
+      }
+    ],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_first_malformed_inputs_1764053701345.png",
+    "title_visible_bool": false,
+    "modal_load_ms": 3,
+    "a11y_modal_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "demo_timings_after_submit": {
+      "submitClicked": 2901
+    },
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_final_malformed_inputs_1764053701761.png",
+    "status_text": ""
+  },
+  "accessibility": {
+    "tags_present_on_load": true,
+    "demo_timings": {},
+    "console_logs": [],
+    "screenshot_first": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_first_accessibility_1764053704837.png",
+    "title_visible_bool": false,
+    "modal_load_ms": 3,
+    "a11y_modal_role": true,
+    "a11y_title_aria": true,
+    "first_focused_element_after_tab": "assignee",
+    "demo_timings_after_submit": {
+      "submitClicked": 2920.199999988079
+    },
+    "screenshot_final": "C:\\Users\\v-kaelincai\\AppData\\Local\\Temp\\pytest-of-v-kaelincai\\pytest-45\\test_pre_improvement0\\pre_final_accessibility_1764053705293.png",
+    "status_text": ""
+  }
+}
