@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Pre-Improvement - Create Task Modal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Task Manager — Pre-Improvement</h1>
+  <button id="openModal">Create Task</button>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Create Task</h2>
+      <div id="form">
+        <!-- Important fields are lower in the form (bad UX) -->
+        <label>Tags</label><div id="tags">Loading...</div>
+        <label>Assignees</label><div id="members">Loading...</div>
+        <label>Attachments</label><div id="attachments">Loading...</div>
+        <label>Title</label><input id="title" />
+        <label>Due Date</label><input id="due" type="date" />
+        <button id="create">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="modal.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+  {"id":"normal","input":{"title":"Buy groceries","due":"2025-12-01","assignee":"user1"},"env":{"latency_ms":0,"tags_size":10},"expected":{"modal_load_ms_max":1000,"title_visible":true}},
+  {"id":"heavy_data","input":{"title":"Sprint planning","due":"2025-12-05","assignee":"user2"},"env":{"latency_ms":0,"tags_size":5000},"expected":{"modal_load_ms_max":2000,"title_visible":false}},
+  {"id":"slow_network","input":{"title":"Upload docs","due":"2025-12-10","assignee":"user3"},"env":{"latency_ms":1500,"tags_size":50},"expected":{"modal_load_ms_max":3000}},
+  {"id":"malformed","input":{"title":12345,"due":"not-a-date"},"env":{"latency_ms":0,"tags_size":5},"expected":{"modal_load_ms_max":1500}},
+  {"id":"accessibility","input":{"title":"Keyboard flow test","due":"2025-12-11"},"env":{"latency_ms":0,"tags_size":5},"expected":{"keyboard_navigation":true}}
+]

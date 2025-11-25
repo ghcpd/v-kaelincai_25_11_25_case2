@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Post-Improvement - Create Task Wizard</title>
+  <link rel="stylesheet" href="styles.improved.css">
+</head>
+<body>
+  <h1>Task Manager — Post-Improvement</h1>
+  <button id="openWizard">Create Task</button>
+
+  <div id="wizard" class="modal hidden">
+    <div class="modal-content">
+      <h2>Create Task — Step <span id="stepNum">1</span></h2>
+      <div id="wizardSteps">
+        <div class="step" data-step="1">
+          <label>Title</label><input id="title" />
+          <label>Due Date</label><input id="due" type="date" />
+          <button id="next">Next</button>
+        </div>
+        <div class="step" data-step="2" style="display:none">
+          <label>Assignees</label><div id="members">Loading...</div>
+          <label>Tags</label><div id="tags">(lazy)</div>
+          <button id="back">Back</button>
+          <button id="next2">Next</button>
+        </div>
+        <div class="step" data-step="3" style="display:none">
+          <label>Attachments</label><div id="attachments">(lazy)</div>
+          <button id="back2">Back</button>
+          <button id="create">Create</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="wizard.js"></script>
+</body>
+</html>
