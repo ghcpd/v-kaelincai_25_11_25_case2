@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Post-Improvement (Wizard)</title>
+    <link rel="stylesheet" href="styles.improved.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Task Manager - Post-Improvement Version</h1>
+            <p class="version-tag">AFTER: Step-by-Step Wizard, Lazy Loading, Field Prioritization</p>
+        </header>
+
+        <main class="app-content">
+            <section class="controls">
+                <button id="createTaskBtn" class="btn btn-primary">Create Task</button>
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+
+            <section class="task-list">
+                <h2>Tasks</h2>
+                <div id="taskListContainer" class="task-items">
+                    <p class="empty-state">No tasks yet. Create one to get started!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Wizard Modal - Post-Improvement Version -->
+    <div id="taskModal" class="modal" style="display: none;">
+        <div class="modal-content wizard-modal">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <button id="closeModalBtn" class="modal-close" aria-label="Close wizard">&times;</button>
+            </div>
+
+            <!-- Wizard Progress -->
+            <div class="wizard-progress" aria-label="Task creation progress">
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Basics</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Details</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Assign & Tag</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-label">Attachments</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+                </div>
+            </div>
+
+            <div class="modal-body wizard-body" id="modalBody">
+                <!-- Step 1: Basics - Quick Entry (CRITICAL FIELDS FIRST) -->
+                <div class="wizard-step active" id="step1" data-step="1">
+                    <h3>Let's start with the basics</h3>
+                    <p class="step-description">Tell us what you need to do</p>
+                    
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="taskTitle" 
+                            placeholder="e.g., Review Q4 sales report" 
+                            required
+                            autofocus
+                            aria-describedby="title-description"
+                        >
+                        <small id="title-description">A clear, concise title for your task</small>
+                        <span id="titleError" class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDueDate">When should this be done? <span class="required">*</span></label>
+                        <input 
+                            type="date" 
+                            id="taskDueDate"
+                            required
+                            aria-describedby="duedate-description"
+                        >
+                        <small id="duedate-description">Set a deadline for this task</small>
+                        <span id="dueDateError" class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" aria-describedby="priority-description">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                        <small id="priority-description">How urgent is this task?</small>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details (LAZY LOADED - only shown when step 2 accessed) -->
+                <div class="wizard-step" id="step2" data-step="2">
+                    <h3>Add more details</h3>
+                    <p class="step-description">Help your team understand what needs to be done</p>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea 
+                            id="taskDescription" 
+                            placeholder="Provide more context about this task..."
+                            aria-describedby="desc-description"
+                            rows="4"
+                        ></textarea>
+                        <small id="desc-description">Share any important details or requirements</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskEstimate">Time Estimate (hours)</label>
+                        <input 
+                            type="number" 
+                            id="taskEstimate" 
+                            placeholder="e.g., 2" 
+                            min="0.5"
+                            step="0.5"
+                            aria-describedby="estimate-description"
+                        >
+                        <small id="estimate-description">How long do you think this will take?</small>
+                    </div>
+                </div>
+
+                <!-- Step 3: Assignment & Tags (LAZY LOADED - on-demand loading) -->
+                <div class="wizard-step" id="step3" data-step="3">
+                    <h3>Assign and organize</h3>
+                    <p class="step-description">Who should handle this and how should it be categorized?</p>
+                    
+                    <!-- Members loaded lazily only when this step is shown -->
+                    <div class="form-group">
+                        <label for="memberSelect">Assign to (LAZY LOADED)</label>
+                        <div class="select-wrapper">
+                            <select id="memberSelect" aria-describedby="member-description">
+                                <option value="">Loading team members...</option>
+                            </select>
+                            <span class="loading-spinner" id="memberSpinner" style="display: none;"></span>
+                        </div>
+                        <small id="member-description">Choose who will complete this task</small>
+                    </div>
+
+                    <!-- Tags loaded lazily only when this step is shown -->
+                    <div class="form-group">
+                        <label for="tagSelect">Tags (LAZY LOADED)</label>
+                        <div class="select-wrapper">
+                            <select id="tagSelect" multiple aria-describedby="tag-description">
+                                <option value="">Loading tags...</option>
+                            </select>
+                            <span class="loading-spinner" id="tagSpinner" style="display: none;"></span>
+                        </div>
+                        <small id="tag-description">Add tags to help organize this task (optional)</small>
+                    </div>
+                </div>
+
+                <!-- Step 4: Attachments (LAZY LOADED - on-demand loading) -->
+                <div class="wizard-step" id="step4" data-step="4">
+                    <h3>Attachments and finish</h3>
+                    <p class="step-description">Add files or references (optional)</p>
+                    
+                    <!-- Attachments loaded lazily only when this step is shown -->
+                    <div class="form-group">
+                        <label for="attachmentSelect">Select Attachments (LAZY LOADED)</label>
+                        <div id="attachmentSelect" class="attachment-list" aria-describedby="attachment-description">
+                            <p>Loading attachments...</p>
+                        </div>
+                        <small id="attachment-description">Choose pre-available files or upload new ones</small>
+                    </div>
+
+                    <div class="form-group info-box">
+                        <p>✓ Task is ready to be created. Review your entries above before submitting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Footer Navigation -->
+            <div class="wizard-footer">
+                <button id="prevBtn" class="btn btn-secondary" style="display: none;">← Previous</button>
+                <div class="button-group">
+                    <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button id="nextBtn" class="btn btn-primary">Next →</button>
+                    <button id="submitBtn" class="btn btn-primary" style="display: none;">Create Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+        <p>Preparing task creation...</p>
+    </div>
+
+    <script src="wizard.js"></script>
+</body>
+</html>
