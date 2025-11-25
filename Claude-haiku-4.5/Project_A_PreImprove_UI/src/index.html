@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Pre-Improvement (Broken Modal)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Task Manager - Pre-Improvement Version</h1>
+            <p class="version-tag">BEFORE: Eager Loading, Cluttered Layout</p>
+        </header>
+
+        <main class="app-content">
+            <section class="controls">
+                <button id="createTaskBtn" class="btn btn-primary">Create Task</button>
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+
+            <section class="task-list">
+                <h2>Tasks</h2>
+                <div id="taskListContainer" class="task-items">
+                    <p class="empty-state">No tasks yet. Create one to get started!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal - Broken Pre-Improvement Version -->
+    <div id="taskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <button id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modalBody">
+                <!-- ALL HEAVY DATA LOADS EAGERLY HERE -->
+                
+                <!-- Heavy Section 1: Tags (500+ items) -->
+                <div class="form-group">
+                    <label for="tagSelect">Tags (ALL LOADED)</label>
+                    <select id="tagSelect" multiple aria-describedby="tag-description">
+                        <option value="">Loading tags...</option>
+                    </select>
+                    <small id="tag-description">Select tags for this task. This list contains 500+ items and loads immediately.</small>
+                </div>
+
+                <!-- Heavy Section 2: Members (100+ items) -->
+                <div class="form-group">
+                    <label for="memberSelect">Assignee (ALL MEMBERS LOADED)</label>
+                    <select id="memberSelect" aria-describedby="member-description">
+                        <option value="">Loading members...</option>
+                    </select>
+                    <small id="member-description">Assign this task to a team member. All members loaded upfront.</small>
+                </div>
+
+                <!-- Heavy Section 3: Attachments (50+ files) -->
+                <div class="form-group">
+                    <label for="attachmentSelect">Attachments (ALL LOADED)</label>
+                    <div id="attachmentSelect" class="attachment-list" aria-describedby="attachment-description">
+                        <p>Loading attachments...</p>
+                    </div>
+                    <small id="attachment-description">Select pre-loaded attachments or upload new ones.</small>
+                </div>
+
+                <!-- Important fields pushed down due to scroll -->
+                <div class="form-group">
+                    <label for="taskTitle">Title <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="Enter task title" 
+                        required
+                        aria-describedby="title-description"
+                    >
+                    <small id="title-description">A brief title for the task.</small>
+                    <span id="titleError" class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDueDate">Due Date <span class="required">*</span></label>
+                    <input 
+                        type="date" 
+                        id="taskDueDate"
+                        required
+                        aria-describedby="duedate-description"
+                    >
+                    <small id="duedate-description">When should this task be completed?</small>
+                    <span id="dueDateError" class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea 
+                        id="taskDescription" 
+                        placeholder="Enter task description"
+                        aria-describedby="desc-description"
+                        rows="3"
+                    ></textarea>
+                    <small id="desc-description">Additional details about the task.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority" aria-describedby="priority-description">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                    <small id="priority-description">Task priority level.</small>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                <button id="submitBtn" class="btn btn-primary">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading modal...</p>
+    </div>
+
+    <script src="modal.js"></script>
+</body>
+</html>

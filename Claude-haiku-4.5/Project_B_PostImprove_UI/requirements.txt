@@ -1,0 +1,5 @@
+playwright
+pytest
+requests
+json5
+pillow

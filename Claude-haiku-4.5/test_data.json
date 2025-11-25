@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "test_cases": [
+    {
+      "id": "TC_001_normal_case",
+      "name": "Normal Case - Typical Task Creation",
+      "description": "User creates a task with standard fields: title, assignee, and due date. Validates baseline performance and field visibility.",
+      "category": "normal",
+      "input": {
+        "title": "Review Q4 sales report",
+        "description": "Analyze quarterly performance metrics",
+        "assignee": "john.doe@example.com",
+        "due_date": "2025-12-31",
+        "priority": "high",
+        "tags": ["finance", "review"],
+        "attachments": []
+      },
+      "simulated_env": {
+        "network_latency_ms": 50,
+        "dataset_size": "small",
+        "tags_count": 20,
+        "members_count": 10,
+        "attachments_count": 0
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 400, "max": 800},
+        "time_to_title_visible_ms": {"min": 100, "max": 300},
+        "time_to_due_date_visible_ms": {"min": 150, "max": 350},
+        "task_creation_time_ms": {"min": 500, "max": 1200},
+        "title_visible_without_scroll": true,
+        "due_date_visible_without_scroll": true,
+        "accessibility_score": {"min": 0.85, "max": 1.0},
+        "success": true
+      },
+      "pass_criteria": {
+        "modal_opens": true,
+        "all_required_fields_visible": true,
+        "title_and_due_date_in_viewport": true,
+        "keyboard_navigable": true,
+        "screen_reader_compatible": true
+      }
+    },
+    {
+      "id": "TC_002_heavy_data_case",
+      "name": "Heavy Data Case - Many Tags and Large Attachments",
+      "description": "User creates task with 500+ tags and multiple large attachments (5+ MB). Tests lazy loading effectiveness and perceived performance.",
+      "category": "heavy_data",
+      "input": {
+        "title": "Process media assets",
+        "description": "Upload and categorize campaign assets",
+        "assignee": "jane.smith@example.com",
+        "due_date": "2025-12-15",
+        "priority": "medium",
+        "tags": ["marketing", "assets", "campaign"],
+        "attachments": [
+          {"name": "image_1.jpg", "size_mb": 3},
+          {"name": "image_2.png", "size_mb": 5},
+          {"name": "video_1.mp4", "size_mb": 12}
+        ]
+      },
+      "simulated_env": {
+        "network_latency_ms": 100,
+        "dataset_size": "large",
+        "tags_count": 500,
+        "members_count": 100,
+        "attachments_count": 50
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 2000, "max": 5000},
+        "time_to_title_visible_ms": {"min": 100, "max": 300},
+        "time_to_due_date_visible_ms": {"min": 150, "max": 350},
+        "task_creation_time_ms": {"min": 3000, "max": 8000},
+        "title_visible_without_scroll": true,
+        "due_date_visible_without_scroll": true,
+        "tags_lazy_loaded": false,
+        "attachments_lazy_loaded": false,
+        "accessibility_score": {"min": 0.8, "max": 1.0},
+        "success": true
+      },
+      "pass_criteria": {
+        "first_step_loads_quickly": true,
+        "title_visible_immediately": true,
+        "heavy_components_not_blocking": true,
+        "attachments_load_on_demand": true,
+        "no_memory_overflow": true
+      }
+    },
+    {
+      "id": "TC_003_slow_network_case",
+      "name": "Slow Network Simulation - High Latency Scenario",
+      "description": "Simulates 3G/slow network (500ms+ latency). Verifies that modal still loads progressively and title/due date appear quickly.",
+      "category": "slow_network",
+      "input": {
+        "title": "Deploy hotfix",
+        "description": "Critical production fix for authentication",
+        "assignee": "dev.lead@example.com",
+        "due_date": "2025-11-30",
+        "priority": "critical",
+        "tags": ["hotfix", "production"],
+        "attachments": []
+      },
+      "simulated_env": {
+        "network_latency_ms": 500,
+        "dataset_size": "medium",
+        "tags_count": 100,
+        "members_count": 50,
+        "attachments_count": 10
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 3000, "max": 8000},
+        "time_to_title_visible_ms": {"min": 100, "max": 500},
+        "time_to_due_date_visible_ms": {"min": 150, "max": 600},
+        "task_creation_time_ms": {"min": 4000, "max": 10000},
+        "title_visible_without_scroll": true,
+        "due_date_visible_without_scroll": true,
+        "perceived_latency_reduced": true,
+        "user_can_start_typing": true,
+        "accessibility_score": {"min": 0.8, "max": 1.0},
+        "success": true
+      },
+      "pass_criteria": {
+        "title_field_interactive_early": true,
+        "modal_not_completely_blocking": true,
+        "progressive_rendering": true,
+        "keyboard_interaction_possible": true
+      }
+    },
+    {
+      "id": "TC_004_malformed_input",
+      "name": "Malformed Input - Error Handling and Validation",
+      "description": "Tests handling of missing required fields, non-string values, and overly long text. Verifies graceful error messages.",
+      "category": "edge_case",
+      "input": {
+        "title": "",
+        "description": "This is an extremely long description that exceeds normal limits and should trigger validation errors when processed by the form",
+        "assignee": "not_an_email",
+        "due_date": "invalid-date",
+        "priority": 123,
+        "tags": null,
+        "attachments": "not_an_array"
+      },
+      "simulated_env": {
+        "network_latency_ms": 50,
+        "dataset_size": "small",
+        "tags_count": 20,
+        "members_count": 10,
+        "attachments_count": 0
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 300, "max": 1000},
+        "validation_errors_shown": true,
+        "title_validation_triggered": true,
+        "assignee_validation_triggered": true,
+        "date_validation_triggered": true,
+        "form_not_submitted": true,
+        "error_messages_accessible": true,
+        "accessibility_score": {"min": 0.75, "max": 1.0},
+        "success": false
+      },
+      "pass_criteria": {
+        "title_field_required": true,
+        "assignee_format_validated": true,
+        "due_date_format_validated": true,
+        "error_messages_clear": true,
+        "focus_on_first_error": true,
+        "form_recoverable": true
+      }
+    },
+    {
+      "id": "TC_005_accessibility_keyboard",
+      "name": "Accessibility - Keyboard Navigation and Screen Reader",
+      "description": "Verifies ARIA labels, keyboard tabbing order, screen reader compatibility, and focus management throughout the modal.",
+      "category": "accessibility",
+      "input": {
+        "title": "Accessible task",
+        "description": "Testing with keyboard and screen reader",
+        "assignee": "tester@example.com",
+        "due_date": "2025-12-20",
+        "priority": "low",
+        "tags": ["testing"],
+        "attachments": []
+      },
+      "simulated_env": {
+        "network_latency_ms": 50,
+        "dataset_size": "small",
+        "tags_count": 20,
+        "members_count": 10,
+        "attachments_count": 0,
+        "assistive_tech": "screen_reader_nvda"
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 400, "max": 800},
+        "keyboard_tab_order_correct": true,
+        "aria_labels_present": true,
+        "aria_live_regions_active": true,
+        "focus_visible": true,
+        "focus_trap_working": true,
+        "heading_hierarchy_correct": true,
+        "form_labels_associated": true,
+        "accessibility_score": {"min": 0.95, "max": 1.0},
+        "success": true
+      },
+      "pass_criteria": {
+        "all_controls_keyboard_accessible": true,
+        "tab_order_logical": true,
+        "aria_roles_correct": true,
+        "aria_attributes_complete": true,
+        "error_announcements_clear": true,
+        "success_announcements_clear": true,
+        "wcag_2_1_level_aa": true
+      }
+    },
+    {
+      "id": "TC_006_mobile_responsiveness",
+      "name": "Mobile Responsiveness - Small Screen Display",
+      "description": "Tests modal on mobile viewport (375px width). Verifies field stacking, touch-friendly controls, and no horizontal scroll.",
+      "category": "edge_case",
+      "input": {
+        "title": "Mobile task",
+        "description": "Task creation on mobile device",
+        "assignee": "user@example.com",
+        "due_date": "2025-12-25",
+        "priority": "medium",
+        "tags": ["mobile"],
+        "attachments": []
+      },
+      "simulated_env": {
+        "network_latency_ms": 100,
+        "dataset_size": "small",
+        "tags_count": 20,
+        "members_count": 10,
+        "attachments_count": 0,
+        "viewport_width": 375,
+        "viewport_height": 812,
+        "device_type": "mobile_iphone"
+      },
+      "expected_results": {
+        "modal_open_time_ms": {"min": 400, "max": 1000},
+        "title_visible_without_scroll": true,
+        "no_horizontal_scroll": true,
+        "form_fields_stacked": true,
+        "buttons_touch_sized": true,
+        "task_creation_time_ms": {"min": 1000, "max": 3000},
+        "success": true
+      },
+      "pass_criteria": {
+        "viewport_fits_content": true,
+        "all_controls_reachable": true,
+        "touch_targets_min_44px": true,
+        "no_text_cut_off": true,
+        "responsive_layout": true
+      }
+    }
+  ],
+  "metrics_thresholds": {
+    "modal_load_improvement_percent": 30,
+    "task_creation_improvement_percent": 20,
+    "first_field_visibility_percent": 95,
+    "accessibility_score_min": 0.85,
+    "test_success_rate_percent": 90
+  },
+  "notes": "Test cases designed to evaluate pre- and post-improvement implementations. Network latency simulated at browser level using Playwright throttling. Heavy data scenarios test lazy loading effectiveness."
+}
