@@ -1,0 +1,7 @@
+{
+  "normal_confirmed": {"available": true, "quantity": 12, "status": "confirmed", "source": "v2", "note": "confirmed"},
+  "boundary_zero": {"available": false, "quantity": 0, "status": "confirmed", "source": "v2", "note": "out_of_stock"},
+  "async_pending": {"available": true, "quantity": 7, "status": "confirmed", "source": "v2", "note": "confirmed_after_poll"},
+  "invalid_input": {"available": false, "quantity": null, "status": "error", "source": "validation", "note": "invalid_input"},
+  "high_latency_error": {"available": false, "quantity": null, "status": "fallback_to_v1", "source": "v1_fallback", "note": "v2_failed_fallback_used"}
+}

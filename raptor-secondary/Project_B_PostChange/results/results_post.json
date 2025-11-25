@@ -1,0 +1,152 @@
+[
+  {
+    "case_id": "normal_confirmed",
+    "description": "Normal case \u2014 new API returns immediate confirmed availability.",
+    "input": {
+      "sku": "ABC123",
+      "regionId": "ap-sg-1",
+      "warehouseGroup": "WG-2"
+    },
+    "expected": {
+      "available": true,
+      "quantity": 12,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "confirmed"
+    },
+    "actual": {
+      "available": true,
+      "quantity": 12,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "confirmed",
+      "http_status": 200,
+      "latency_ms": 2133.9905000058934,
+      "retries": 0,
+      "polls": 0,
+      "fallback_used": false
+    },
+    "total_latency_ms": 2134.0128000010736,
+    "pass": true
+  },
+  {
+    "case_id": "boundary_zero",
+    "description": "Boundary case \u2014 quantity == 0",
+    "input": {
+      "sku": "ZERO",
+      "regionId": "us-east-1",
+      "warehouseGroup": "WG-1"
+    },
+    "expected": {
+      "available": false,
+      "quantity": 0,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "out_of_stock"
+    },
+    "actual": {
+      "available": false,
+      "quantity": 0,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "confirmed",
+      "http_status": 200,
+      "latency_ms": 45.126100012566894,
+      "retries": 0,
+      "polls": 0,
+      "fallback_used": false
+    },
+    "total_latency_ms": 45.13899999437854,
+    "pass": true
+  },
+  {
+    "case_id": "async_pending",
+    "description": "Asynchronous/partial case \u2014 response with availabilityStatus: pending and later update.",
+    "input": {
+      "sku": "PEND1",
+      "regionId": "eu-de-1",
+      "warehouseGroup": "WG-3"
+    },
+    "expected": {
+      "available": true,
+      "quantity": 7,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "confirmed_after_poll"
+    },
+    "actual": {
+      "available": true,
+      "quantity": 7,
+      "status": "confirmed",
+      "source": "v2",
+      "note": "confirmed_after_poll",
+      "http_status": 200,
+      "latency_ms": 220.75189999304712,
+      "retries": 0,
+      "polls": 1,
+      "fallback_used": false
+    },
+    "total_latency_ms": 220.76400002697483,
+    "pass": true
+  },
+  {
+    "case_id": "invalid_input",
+    "description": "Invalid/malformed inputs \u2014 missing regionId and non-string SKU.",
+    "input": {
+      "sku": 123,
+      "regionId": null,
+      "warehouseGroup": "WG-INVALID"
+    },
+    "expected": {
+      "available": false,
+      "quantity": null,
+      "status": "error",
+      "source": "validation",
+      "note": "invalid_input"
+    },
+    "actual": {
+      "available": false,
+      "quantity": null,
+      "status": "error",
+      "source": "validation",
+      "note": "invalid_input",
+      "http_status": 400,
+      "latency_ms": 0.000900006853044033,
+      "retries": 0,
+      "polls": 0,
+      "fallback_used": false
+    },
+    "total_latency_ms": 0.007299997378140688,
+    "pass": true
+  },
+  {
+    "case_id": "high_latency_error",
+    "description": "High-latency / error case \u2014 timeout or server error triggers fallback.",
+    "input": {
+      "sku": "ERR500",
+      "regionId": "ap-jp-1",
+      "warehouseGroup": "WG-4"
+    },
+    "expected": {
+      "available": false,
+      "quantity": null,
+      "status": "fallback_to_v1",
+      "source": "v1_fallback",
+      "note": "v2_failed_fallback_used"
+    },
+    "actual": {
+      "available": false,
+      "quantity": null,
+      "status": "fallback_to_v1",
+      "source": "v1_fallback",
+      "note": "v2_failed_fallback_used",
+      "http_status": 500,
+      "latency_ms": 3666.162899986375,
+      "retries": 1,
+      "polls": 0,
+      "fallback_used": true
+    },
+    "total_latency_ms": 3666.1800000001676,
+    "pass": true
+  }
+]

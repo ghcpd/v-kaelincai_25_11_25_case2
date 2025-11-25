@@ -1,0 +1,104 @@
+[
+  {
+    "id": "case_normal_v2",
+    "duration": 0.028925418853759766,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "ABC123",
+        "available": true,
+        "quantity": 12,
+        "note": "v2-confirmed"
+      },
+      "latency": 0.028920888900756836,
+      "fallback": false
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": true,
+        "quantity": 12,
+        "note": "v2-confirmed"
+      }
+    }
+  },
+  {
+    "id": "case_zero_v2",
+    "duration": 0.025049686431884766,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "ZERO",
+        "available": false,
+        "quantity": 0,
+        "note": "v2-confirmed"
+      },
+      "latency": 0.02504587173461914,
+      "fallback": false
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": false,
+        "quantity": 0,
+        "note": "v2-confirmed"
+      }
+    }
+  },
+  {
+    "id": "case_pending_v2",
+    "duration": 1.0801653861999512,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "PENDING_SKU",
+        "available": true,
+        "quantity": 5,
+        "note": "v2-confirmed-after-poll"
+      },
+      "latency": 1.0801618099212646,
+      "fallback": false
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": true,
+        "quantity": 5,
+        "note": "v2-confirmed-after-poll"
+      }
+    }
+  },
+  {
+    "id": "case_invalid_v2",
+    "duration": 0.01594853401184082,
+    "ok": true,
+    "out": {
+      "http_status": 400,
+      "parsed": null,
+      "latency": 0.015897512435913086,
+      "fallback": false
+    },
+    "expected": {
+      "http_status": 400,
+      "parsed": null
+    }
+  },
+  {
+    "id": "case_timeout_v2",
+    "duration": 3.0441293716430664,
+    "ok": true,
+    "out": {
+      "http_status": 503,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=5001): Read timed out. (read timeout=1.5)",
+      "latency": 3.0441224575042725
+    },
+    "expected": {
+      "http_status": 503,
+      "parsed": null,
+      "fallback_expected": true
+    }
+  }
+]

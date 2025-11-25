@@ -1,0 +1,32 @@
+[
+  {
+    "id": "case_normal_v2",
+    "description": "v2 normal case - returns confirmed immediately",
+    "input": {"sku": "ABC123", "regionId": "ap-sg-1", "warehouseGroup":"WG-2"},
+    "expected": {"http_status": 200, "parsed": {"available": true, "quantity": 12, "note": "v2-confirmed"}}
+  },
+  {
+    "id": "case_zero_v2",
+    "description": "v2 boundary quantity zero",
+    "input": {"sku": "ZERO", "regionId": "ap-sg-1", "warehouseGroup":"WG-2"},
+    "expected": {"http_status": 200, "parsed": {"available": false, "quantity": 0, "note": "v2-confirmed"}}
+  },
+  {
+    "id": "case_pending_v2",
+    "description": "v2 asynchronous/pending then confirmed via poll",
+    "input": {"sku": "PENDING_SKU", "regionId": "ap-sg-1", "warehouseGroup":"WG-2"},
+    "expected": {"http_status": 200, "parsed": {"available": true, "quantity": 5, "note": "v2-confirmed-after-poll"}}
+  },
+  {
+    "id": "case_invalid_v2",
+    "description": "v2 invalid input: missing region or bad warehouseGroup",
+    "input": {"sku": "ABC123", "regionId": null, "warehouseGroup":"BAD"},
+    "expected": {"http_status": 400, "parsed": null}
+  },
+  {
+    "id": "case_timeout_v2",
+    "description": "v2 high-latency / TIMEOUT causing fallback to v1",
+    "input": {"sku": "TIMEOUT", "regionId": "ap-sg-1", "warehouseGroup":"WG-2"},
+    "expected": {"http_status": 503, "parsed": null, "fallback_expected": true}
+  }
+]

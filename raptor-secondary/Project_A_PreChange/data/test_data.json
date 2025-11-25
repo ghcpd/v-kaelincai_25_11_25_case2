@@ -1,0 +1,51 @@
+[
+	{
+		"id": "normal_confirmed",
+		"description": "Normal case — new API returns immediate confirmed availability.",
+		"input": {"sku": "ABC123", "regionId": "ap-sg-1", "warehouseGroup": "WG-2"},
+		"mock_v1": {"response": {"status": 200, "body": {"sku": "ABC123", "available": true, "quantity": 12}}, "latency_ms": 50},
+		"mock_v2": {"responses": [{"status": 200, "body": {"sku": "ABC123", "available": true, "quantity": 12, "availabilityStatus": "confirmed", "syncTimestamp": "2025-11-01T12:00:00Z"}, "latency_ms": 80}]},
+		"expected_pre": {"available": true, "quantity": 12, "note": "confirmed"},
+		"expected_post": {"available": true, "quantity": 12, "status": "confirmed", "source": "v2", "note": "confirmed"}
+	},
+	{
+		"id": "boundary_zero",
+		"description": "Boundary case — quantity == 0",
+		"input": {"sku": "ZERO", "regionId": "us-east-1", "warehouseGroup": "WG-1"},
+		"mock_v1": {"response": {"status": 200, "body": {"sku": "ZERO", "available": false, "quantity": 0}}, "latency_ms": 30},
+		"mock_v2": {"responses": [{"status": 200, "body": {"sku": "ZERO", "availabilityStatus": "confirmed", "available": false, "quantity": 0, "syncTimestamp": "2025-11-01T12:00:00Z"}, "latency_ms": 40}]},
+		"expected_pre": {"available": false, "quantity": 0, "note": "out_of_stock"},
+		"expected_post": {"available": false, "quantity": 0, "status": "confirmed", "source": "v2", "note": "out_of_stock"}
+	},
+	{
+		"id": "async_pending",
+		"description": "Asynchronous/partial case — response with availabilityStatus: pending and later update.",
+		"input": {"sku": "PEND1", "regionId": "eu-de-1", "warehouseGroup": "WG-3"},
+		"mock_v1": {"response": {"status": 200, "body": {"sku": "PEND1", "available": true, "quantity": 5}}, "latency_ms": 50},
+		"mock_v2": {"responses": [
+			{"status": 200, "body": {"sku": "PEND1", "availabilityStatus": "pending", "available": null, "quantity": null, "syncTimestamp": null}, "latency_ms": 50},
+			{"status": 200, "body": {"sku": "PEND1", "availabilityStatus": "confirmed", "available": true, "quantity": 7, "syncTimestamp": "2025-11-01T12:01:00Z"}, "latency_ms": 50}
+		], "poll_interval_ms": 100, "max_polls": 2},
+		"expected_pre": {"available": true, "quantity": 5, "note": "confirmed"},
+		"expected_post": {"available": true, "quantity": 7, "status": "confirmed", "source": "v2", "note": "confirmed_after_poll"}
+	},
+	{
+		"id": "invalid_input",
+		"description": "Invalid/malformed inputs — missing regionId and non-string SKU.",
+		"input": {"sku": 123, "regionId": null, "warehouseGroup": "WG-INVALID"},
+		"mock_v1": {"response": {"status": 400, "body": {"error": "invalid sku"}}, "latency_ms": 10},
+		"mock_v2": {"responses": [{"status": 400, "body": {"error": "missing regionId"}, "latency_ms": 10}]},
+		"expected_pre": {"available": false, "quantity": null, "note": "error"},
+		"expected_post": {"available": false, "quantity": null, "status": "error", "source": "validation", "note": "invalid_input"}
+	},
+	{
+		"id": "high_latency_error",
+		"description": "High-latency / error case — timeout or server error triggers fallback.",
+		"input": {"sku": "ERR500", "regionId": "ap-jp-1", "warehouseGroup": "WG-4"},
+		"mock_v1": {"response": {"status": 500, "body": {"error": "server error"}}, "latency_ms": 500},
+		"mock_v2": {"responses": [{"status": 500, "body": {"error": "server error"}, "latency_ms": 500}], "retry": {"max_retries": 1, "retry_delay_ms": 100}},
+		"expected_pre": {"available": false, "quantity": null, "note": "error"},
+		"expected_post": {"available": false, "quantity": null, "status": "fallback_to_v1", "source": "v1_fallback", "note": "v2_failed_fallback_used"}
+		}
+	]
+
