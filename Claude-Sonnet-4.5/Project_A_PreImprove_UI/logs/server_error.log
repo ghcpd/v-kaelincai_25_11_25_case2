@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\workSpace\Project_A_PreImprove_UI\server\server.py", line 1, in <module>
+    from flask import Flask, send_from_directory, jsonify, request
+ModuleNotFoundError: No module named 'flask'

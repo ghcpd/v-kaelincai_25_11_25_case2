@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Pre-Improvement</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Management Platform (Pre-Improvement)</h1>
+            <p class="subtitle">Original eager-loading modal with suboptimal field order</p>
+        </header>
+        
+        <main>
+            <button id="openModalBtn" class="btn-primary">Create New Task</button>
+            
+            <div id="taskList" class="task-list">
+                <h2>Recent Tasks</h2>
+                <div class="task-item">
+                    <span class="task-title">Sample Task 1</span>
+                    <span class="task-status">In Progress</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <!-- Poor field order: Less important fields first -->
+                    <div class="form-group">
+                        <label for="tags">Tags (loading...)</label>
+                        <div id="tagsContainer" class="tags-container loading">
+                            <span class="spinner"></span>
+                            <span>Loading all tags...</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="members">Assign To (loading...)</label>
+                        <div id="membersContainer" class="members-container loading">
+                            <span class="spinner"></span>
+                            <span>Loading all members...</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attachments">Attachments (loading...)</label>
+                        <div id="attachmentsContainer" class="attachments-container loading">
+                            <span class="spinner"></span>
+                            <span>Loading attachments module...</span>
+                        </div>
+                    </div>
+
+                    <!-- Important fields buried at bottom -->
+                    <div class="form-group">
+                        <label for="title">Task Title *</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDate">Due Date *</label>
+                        <input type="date" id="dueDate" name="dueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn-primary" id="submitBtn">Create Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+
+    <script src="modal.js"></script>
+</body>
+</html>
