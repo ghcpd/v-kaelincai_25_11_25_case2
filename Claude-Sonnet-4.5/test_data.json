@@ -1,0 +1,261 @@
+{
+  "test_cases": [
+    {
+      "test_id": "TC001_Normal",
+      "name": "Normal Task Creation",
+      "description": "Typical user creating a task with standard fields",
+      "input": {
+        "title": "Complete Q4 Report",
+        "description": "Finalize quarterly financial report",
+        "due_date": "2025-12-15",
+        "assignee": "john.doe@company.com",
+        "priority": "high",
+        "tags": ["finance", "quarterly"],
+        "attachments": []
+      },
+      "environment": {
+        "network_latency_ms": 50,
+        "tags_count": 20,
+        "members_count": 15,
+        "attachments_size_kb": 0
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "modal_load_ms_max": 2000,
+          "time_to_title_visible_ms_max": 2000,
+          "task_create_ms_max": 4000,
+          "first_field_visible": false,
+          "all_fields_loaded_upfront": true
+        },
+        "post_improvement": {
+          "modal_load_ms_max": 500,
+          "time_to_title_visible_ms_max": 200,
+          "task_create_ms_max": 3000,
+          "first_field_visible": true,
+          "lazy_loading_active": true
+        }
+      },
+      "pass_criteria": {
+        "modal_load_improvement_percent": 30,
+        "task_create_improvement_percent": 20,
+        "first_field_visibility": true
+      }
+    },
+    {
+      "test_id": "TC002_HeavyData",
+      "name": "Heavy Data Load Test",
+      "description": "Task creation with many tags and large attachments",
+      "input": {
+        "title": "System Architecture Review",
+        "description": "Comprehensive review of system architecture with supporting documentation",
+        "due_date": "2025-12-30",
+        "assignee": "jane.smith@company.com",
+        "priority": "critical",
+        "tags": ["architecture", "review", "systems", "backend", "frontend", "database", "security", "performance"],
+        "attachments": ["diagram_v1.pdf", "metrics_report.xlsx", "architecture_doc_v2.docx"]
+      },
+      "environment": {
+        "network_latency_ms": 100,
+        "tags_count": 150,
+        "members_count": 50,
+        "attachments_size_kb": 5120
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "modal_load_ms_max": 5000,
+          "time_to_title_visible_ms_max": 5000,
+          "task_create_ms_max": 8000,
+          "first_field_visible": false,
+          "all_fields_loaded_upfront": true
+        },
+        "post_improvement": {
+          "modal_load_ms_max": 600,
+          "time_to_title_visible_ms_max": 250,
+          "task_create_ms_max": 5000,
+          "first_field_visible": true,
+          "lazy_loading_active": true
+        }
+      },
+      "pass_criteria": {
+        "modal_load_improvement_percent": 50,
+        "task_create_improvement_percent": 25,
+        "first_field_visibility": true
+      }
+    },
+    {
+      "test_id": "TC003_SlowNetwork",
+      "name": "Slow Network Simulation",
+      "description": "Verify improved perceived performance on slow connections",
+      "input": {
+        "title": "Mobile App Bug Fix",
+        "description": "Fix login issue on iOS devices",
+        "due_date": "2025-12-10",
+        "assignee": "alex.johnson@company.com",
+        "priority": "medium",
+        "tags": ["mobile", "bug", "ios"],
+        "attachments": ["screenshot.png"]
+      },
+      "environment": {
+        "network_latency_ms": 500,
+        "tags_count": 80,
+        "members_count": 30,
+        "attachments_size_kb": 512
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "modal_load_ms_max": 8000,
+          "time_to_title_visible_ms_max": 8000,
+          "task_create_ms_max": 12000,
+          "first_field_visible": false,
+          "all_fields_loaded_upfront": true
+        },
+        "post_improvement": {
+          "modal_load_ms_max": 1000,
+          "time_to_title_visible_ms_max": 500,
+          "task_create_ms_max": 8000,
+          "first_field_visible": true,
+          "lazy_loading_active": true
+        }
+      },
+      "pass_criteria": {
+        "modal_load_improvement_percent": 60,
+        "task_create_improvement_percent": 30,
+        "first_field_visibility": true
+      }
+    },
+    {
+      "test_id": "TC004_MalformedInput",
+      "name": "Malformed Input Handling",
+      "description": "Test edge cases with missing/invalid data",
+      "input": {
+        "title": "",
+        "description": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "due_date": "invalid-date",
+        "assignee": 12345,
+        "priority": "super-ultra-high",
+        "tags": [null, "", "validtag", 123],
+        "attachments": ["nonexistent.pdf"]
+      },
+      "environment": {
+        "network_latency_ms": 50,
+        "tags_count": 25,
+        "members_count": 20,
+        "attachments_size_kb": 0
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "validation_errors_shown": true,
+          "modal_crash": false,
+          "error_messages_clear": false
+        },
+        "post_improvement": {
+          "validation_errors_shown": true,
+          "modal_crash": false,
+          "error_messages_clear": true,
+          "inline_validation": true
+        }
+      },
+      "pass_criteria": {
+        "no_crash": true,
+        "validation_present": true,
+        "improved_error_messages": true
+      }
+    },
+    {
+      "test_id": "TC005_Accessibility",
+      "name": "Accessibility & Keyboard Navigation",
+      "description": "Verify keyboard navigation and screen reader compatibility",
+      "input": {
+        "title": "Accessibility Audit",
+        "description": "Conduct accessibility review of platform",
+        "due_date": "2025-12-20",
+        "assignee": "accessibility.team@company.com",
+        "priority": "high",
+        "tags": ["accessibility", "a11y", "compliance"],
+        "attachments": []
+      },
+      "environment": {
+        "network_latency_ms": 50,
+        "tags_count": 30,
+        "members_count": 25,
+        "attachments_size_kb": 0,
+        "keyboard_only": true,
+        "screen_reader_enabled": true
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "tab_order_logical": false,
+          "aria_labels_present": false,
+          "focus_visible": true,
+          "keyboard_submit_works": true
+        },
+        "post_improvement": {
+          "tab_order_logical": true,
+          "aria_labels_present": true,
+          "focus_visible": true,
+          "keyboard_submit_works": true,
+          "wizard_navigation_accessible": true
+        }
+      },
+      "pass_criteria": {
+        "keyboard_navigable": true,
+        "aria_compliance": true,
+        "focus_management": true,
+        "no_keyboard_traps": true
+      }
+    },
+    {
+      "test_id": "TC006_FieldVisibility",
+      "name": "Field Prioritization & Visibility",
+      "description": "Verify that critical fields (title, due date) are visible without scrolling",
+      "input": {
+        "title": "Update User Documentation",
+        "description": "Refresh all user-facing documentation",
+        "due_date": "2025-12-18",
+        "assignee": "docs.team@company.com",
+        "priority": "medium",
+        "tags": ["documentation", "user-guide"],
+        "attachments": []
+      },
+      "environment": {
+        "network_latency_ms": 50,
+        "tags_count": 40,
+        "members_count": 20,
+        "attachments_size_kb": 0,
+        "viewport_height_px": 768
+      },
+      "expected_results": {
+        "pre_improvement": {
+          "title_visible_without_scroll": false,
+          "due_date_visible_without_scroll": false,
+          "scroll_required": true,
+          "fields_above_fold_count": 2
+        },
+        "post_improvement": {
+          "title_visible_without_scroll": true,
+          "due_date_visible_without_scroll": true,
+          "scroll_required": false,
+          "fields_above_fold_count": 4
+        }
+      },
+      "pass_criteria": {
+        "critical_fields_visible": true,
+        "improved_above_fold_ratio": true,
+        "reduced_scroll_requirement": true
+      }
+    }
+  ],
+  "thresholds": {
+    "modal_load_improvement_min_percent": 30,
+    "task_create_improvement_min_percent": 20,
+    "first_field_visibility_required": true,
+    "accessibility_pass_rate_min_percent": 95,
+    "validation_error_handling_required": true
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_date": "2025-11-25",
+    "description": "Comprehensive test suite for UI/UX improvement evaluation of task management modal transformation",
+    "scenario": "Transform Create Task modal from eager-loading single form to multi-step wizard with lazy loading"
+  }
+}

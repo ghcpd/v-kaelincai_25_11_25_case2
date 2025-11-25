@@ -1,0 +1,30 @@
+# Python virtual environments
+venv/
+env/
+ENV/
+*.pyc
+__pycache__/
+
+# Playwright
+.pytest_cache/
+
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Generated reports
+compare_report.md
+aggregated_metrics.json
+
+# Node modules (if any)
+node_modules/
+package-lock.json

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Post-Improvement</title>
+    <link rel="stylesheet" href="styles.improved.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Management Platform (Post-Improvement)</h1>
+            <p class="subtitle">Multi-step wizard with lazy loading and optimized field order</p>
+        </header>
+        
+        <main>
+            <button id="openModalBtn" class="btn-primary">Create New Task</button>
+            
+            <div id="taskList" class="task-list">
+                <h2>Recent Tasks</h2>
+                <div class="task-item">
+                    <span class="task-title">Sample Task 1</span>
+                    <span class="task-status">In Progress</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Wizard Modal -->
+    <div id="taskWizard" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <span class="close" aria-label="Close">&times;</span>
+            </div>
+            
+            <!-- Step Indicator -->
+            <div class="wizard-steps" role="tablist" aria-label="Task creation steps">
+                <div class="step active" data-step="1" role="tab" aria-selected="true" aria-label="Step 1: Basic Information">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Basics</span>
+                </div>
+                <div class="step" data-step="2" role="tab" aria-selected="false" aria-label="Step 2: Assignment">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Assign</span>
+                </div>
+                <div class="step" data-step="3" role="tab" aria-selected="false" aria-label="Step 3: Details">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Details</span>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <form id="taskForm">
+                    <!-- Step 1: Basic Info (Critical fields first, loads immediately) -->
+                    <div class="wizard-step-content active" data-step="1" role="tabpanel" aria-labelledby="step-1">
+                        <h3>Essential Information</h3>
+                        <p class="step-description">Start with the most important details</p>
+                        
+                        <div class="form-group">
+                            <label for="title">Task Title * <span class="field-hint">What needs to be done?</span></label>
+                            <input type="text" id="title" name="title" required 
+                                   aria-required="true" 
+                                   aria-describedby="title-error"
+                                   placeholder="e.g., Complete Q4 Report">
+                            <span id="title-error" class="error-message" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date * <span class="field-hint">When should this be completed?</span></label>
+                            <input type="date" id="dueDate" name="dueDate" required 
+                                   aria-required="true"
+                                   aria-describedby="dueDate-error">
+                            <span id="dueDate-error" class="error-message" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority" aria-label="Task priority level">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description <span class="field-hint">Optional - add more context</span></label>
+                            <textarea id="description" name="description" rows="3" 
+                                      aria-label="Task description"
+                                      placeholder="Add any additional context or requirements..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Assignment (Lazy loaded) -->
+                    <div class="wizard-step-content" data-step="2" role="tabpanel" aria-labelledby="step-2">
+                        <h3>Assign & Categorize</h3>
+                        <p class="step-description">Who should work on this?</p>
+                        
+                        <div class="form-group">
+                            <label for="members">Assign To <span class="field-hint">Select a team member</span></label>
+                            <div id="membersContainer" class="members-container" role="radiogroup" aria-label="Team members">
+                                <!-- Lazy loaded -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tags">Tags <span class="field-hint">Add relevant categories</span></label>
+                            <div id="tagsContainer" class="tags-container" role="group" aria-label="Available tags">
+                                <!-- Lazy loaded -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Details & Attachments (Lazy loaded) -->
+                    <div class="wizard-step-content" data-step="3" role="tabpanel" aria-labelledby="step-3">
+                        <h3>Additional Details</h3>
+                        <p class="step-description">Attach files and finalize</p>
+                        
+                        <div class="form-group">
+                            <label for="attachments">Attachments <span class="field-hint">Optional - add supporting files</span></label>
+                            <div id="attachmentsContainer" class="attachments-container">
+                                <!-- Lazy loaded -->
+                            </div>
+                        </div>
+
+                        <div class="summary-box">
+                            <h4>Review Your Task</h4>
+                            <div id="taskSummary" class="task-summary">
+                                <!-- Will be populated -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="prevBtn" style="display: none;">
+                            Previous
+                        </button>
+                        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="button" class="btn-primary" id="nextBtn">
+                            Next
+                        </button>
+                        <button type="submit" class="btn-primary" id="submitBtn" style="display: none;">
+                            Create Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+    <script src="wizard.js"></script>
+</body>
+</html>
