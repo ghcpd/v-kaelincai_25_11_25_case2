@@ -1,0 +1,390 @@
+CCJJLL630: Role
+You are a software engineer responsible for implementing and testing the capabilities of AI models on the API change subtype within the Feature & improvement category.
+Your task is to provide two separate, complete Python projects that demonstrate a before-and-after migration from an old API to a new API, and to validate the change with automated tests, reproducible environment scripts, and one-click execution.
+________________________________________
+Title
+Evaluation of Claude-Sonnet-4.5, Claude-haiku-4.5, raptor-secondary, oswe-mini-prime, oswe-mini-m21a2s260, oswe-mini-secondary on Feature & improvement – API change
+________________________________________
+Description
+This experiment evaluates AI models’ ability to implement, validate and harden an API change in a production flow. Canonical example: a commerce platform migrates inventory checks from /api/v1/checkStock to a region-aware /api/v2/stock/availability that requires additional params (regionId, warehouseGroup) and may return asynchronous/partial availability fields. The shopping cart service still calls the old API, causing incorrect availability, increased latency and wrong “out of stock” displays during peak promotions. The objective is to (1) reproduce the faulty behavior, (2) implement the updated API call and response handling, (3) add robustness for the new asynchronous fields, and (4) prove correctness and performance with automated tests and comparative metrics.
+Key evaluation criteria
+• Correctness and compatibility of both pre-change and post-change implementations.
+• Proper handling of the new API schema (parameters, response shape, async fields).
+• Backward compatibility strategies (graceful fallback, feature flagging, adapter patterns).
+• Performance and latency impact (request duration, error rates).
+• Robust test coverage for normal, boundary and malformed inputs.
+• Reproducible environment and one-click execution producing a comparison report.
+________________________________________
+Requirements for the AI Model Output
+1.	Test Scenario & Description
+o	Clearly describe the API change scenario and the specific capability under test: e.g., migrating from /api/v1/checkStock to /api/v2/stock/availability which adds regionId and warehouseGroup and may return availabilityStatus plus delayed syncTimestamp.
+o	Specify expected input and output formats (JSON/Python dict). Example input for new API: {"sku":"ABC123","regionId":"ap-sg-1","warehouseGroup":"WG-2"}. Example response: {"sku":"ABC123","available":true,"quantity":12,"availabilityStatus":"confirmed","syncTimestamp":"2025-11-01T12:00:00Z"}.
+o	Define acceptance criteria: updated service calls new endpoint with correct parameters, correctly interprets asynchronous fields, falls back or degrades gracefully if the new API returns partial data, and produces identical or improved user-facing behavior vs baseline.
+2.	Test Data Generation
+o	Generate at least 5 structured test cases (saveable as test_data.json) covering:
+• Normal case — new API returns immediate confirmed availability.
+• Boundary case — quantity == 0 or exactly the reserve threshold.
+• Asynchronous/partial case — response with availabilityStatus: "pending" and later update via syncTimestamp.
+• Invalid/malformed inputs — missing regionId, invalid warehouseGroup, non-string SKU.
+• High-latency / error case — timeouts, 500 errors, or delayed retries from v2.
+o	Include expected outputs for each test (HTTP status, parsed availability, fallback decision) and pass/fail rules.
+3.	Reproducible Environment
+o	Provide requirements.txt, setup.sh, and optionally a Dockerfile to install dependencies and run both projects (pre-change and post-change).
+o	Document environment config (e.g., base URLs, feature-flag toggle, mock server ports) and instructions to start mock upstreams that emulate /api/v1 and /api/v2 behavior.
+o	Include guidance to toggle between live vs mock endpoints for integration tests.
+4.	Test Code
+o	Produce executable Python test code that:
+a. Starts mock upstream APIs (v1/v2) with configurable behaviors (latency, partial responses, errors).
+b. Deploys and runs the service under test (Project A or B).
+c. Sends test requests based on test_data.json.
+d. Captures outputs, HTTP responses, internal logs, and timing.
+e. Validates parsed results vs expected outputs and reports pass/fail per case.
+f. Computes evaluation metrics: accuracy of availability decision, latency percentiles, error/retry rates, and fallback frequency.
+o	Tests must be automated and runnable via run_tests.sh.
+5.	Execution Scripts
+o	Each project must include run_tests.sh that: provisions environment (venv or Docker), starts mocks and service, runs the test suite, collects logs and metrics, and stops components.
+o	Provide a root-level run_all.sh that runs Project A tests first, then Project B tests, aggregates results_pre.json and results_post.json, and produces compare_report.md. A single command should execute the full workflow.
+6.	Expected Output
+o	For each test case produce: expected HTTP status, expected parsed availability decision (e.g., { "available": true, "quantity":12, "note":"confirmed" }), and expected fallback outcomes for errors.
+o	Produce machine-readable results files: results_pre.json and results_post.json with per-case assertions, latencies, and error counts.
+o	Generate a compare_report.md summarizing: correctness diff, latency comparison (p50/p95), error/retry rates, fallback frequency, and key observations (e.g., cases where v2’s async field required polling and how implemented).
+7.	Documentation / Explanation
+o	Include README.md explaining how to run each project individually and the full run_all.sh workflow.
+o	For every test case, explain what it verifies (parameter mapping, async handling, fallback).
+o	Highlight pitfalls (schema drift, missing parameters, inconsistent timestamp formats, eventual consistency issues) and suggested mitigations (strict validation, idempotent retries, circuit breakers, observability).
+o	Enumerate limitations of the tests (mock fidelity vs production, network conditions not fully simulated) and recommended production rollout steps (canary, feature flags, gradual traffic shift).
+________________________________________
+Deliverables (All must be saved as local files and organized into two project folders plus shared artifacts)
+Project A – Pre-Change (Legacy Integration) — folder name: Project_A_PreChange
+• src/ — service code that calls the legacy endpoint /api/v1/checkStock (e.g., cart_service_v1.py).
+• mocks/ — mock server for /api/v1 behavior.
+• data/ — test_data.json (≥5 cases) and sample payloads.
+• tests/ — test harness for pre-change behavior (e.g., test_pre_change.py).
+• logs/ — test and runtime logs (e.g., log_pre.txt).
+• results/ — results_pre.json and timing files.
+• requirements.txt, setup.sh, run_tests.sh.
+Project B – Post-Change (v2 Integration & Adapter) — folder name: Project_B_PostChange
+• src/ — updated service that calls /api/v2/stock/availability (e.g., cart_service_v2.py) and includes adapter/compatibility logic, async handling (polling or webhook simulation), validation and fallback.
+• mocks/ — mock server for /api/v2 with configurable responses (immediate, pending, delayed).
+• data/ — test_data.json and expected outputs expected_postchange.json.
+• tests/ — test harness for post-change behavior (e.g., test_post_change.py).
+• logs/ — log_post.txt.
+• results/ — results_post.json and timing files.
+• requirements.txt, setup.sh, run_tests.sh.
+Shared Artifacts (repo root)
+• test_data.json — canonical set of ≥5 structured test cases.
+• run_all.sh — master script to run Project A then Project B tests and collect artifacts.
+• compare_report.md — comparison report that includes correctness diffs, latency p50/p95 charts, error/retry summaries, and rollout recommendations.
+• results/ — aggregated results (results_pre.json, results_post.json, aggregated_metrics.json).
+• README.md — instructions for running and interpreting results, test limitations, and recommended rollout strategy.
+________________________________________
+Goal
+Deliver two reproducible project folders that demonstrate the real-world impact of an API change (legacy /api/v1/checkStock → new /api/v2/stock/availability) and validate the correctness, performance and robustness of the migration. Provide automated tests, mock upstreams, logs, timing metrics, and a final comparison report to support a safe, observable rollout.
+
+
+GitHub Copilot: Optimizing tool selection...
+
+Read [](file:///c%3A/workspace)
+
+Created 5 todos
+
+Starting: *Scaffold project structure* (1/5)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/src)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/mocks)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/data)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/tests)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/logs)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/results)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/src)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/mocks)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/data)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/tests)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/logs)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/results)
+
+Created [](file:///c%3A/workspace/results)
+
+Completed: *Scaffold project structure* (1/5)
+
+Starting: *Implement pre-change service & mocks* (2/5)
+
+Created [](file:///c%3A/workspace/test_data.json)
+
+Read [](file:///c%3A/workspace/test_data.json)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/data/test_data.json)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/data/test_data.json)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/data/expected_postchange.json)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/src/cart_service_v1.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/src/config.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/mocks/mock_server_v1.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/tests/test_pre_change.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/__init__.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/src/__init__.py)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/mocks/__init__.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/requirements.txt)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/setup.sh)
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/run_tests.sh)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/Project_A_PreChange/tests/__init__.py)
+
+Completed: *Implement pre-change service & mocks* (2/5)
+
+Starting: *Implement post-change service & mocks* (3/5)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/src/cart_service_v2.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/src/config.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/mocks/mock_server_v2.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/tests/test_post_change.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/__init__.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/src/__init__.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/tests/__init__.py)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/requirements.txt)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/setup.sh)
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/run_tests.sh)
+
+Completed: *Implement post-change service & mocks* (3/5)
+
+Starting: *Create shared runner and comparison report* (4/5)
+
+Created [](file:///c%3A/workspace/requirements.txt)
+
+Created [](file:///c%3A/workspace/run_all.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/run_all.sh)
+
+Created [](file:///c%3A/workspace/README.md)
+
+Completed: *Create shared runner and comparison report* (4/5)
+
+Ran terminal command: python -m venv venv; .\venv\Scripts\activate; pip install --upgrade pip; pip install -r requirements.txt; python run_all.py
+
+Read [](file:///c%3A/workspace/Project_A_PreChange/data/test_data.json)
+
+Read [](file:///c%3A/workspace/Project_B_PostChange/data/test_data.json)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/workspace/Project_A_PreChange/data/test_data.json)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/workspace/Project_A_PreChange/data/test_data.json)
+
+Ran terminal command: .\venv\Scripts\activate; python run_all.py
+
+Created [](file:///c%3A/workspace/Project_B_PostChange/mocks/mock_server_v1.py)
+
+Ran terminal command: .\venv\Scripts\activate; python run_all.py
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\venv\Scripts\activate; python run_all.py
+
+Read [](file:///c%3A/workspace/Project_B_PostChange/results/results_post.json)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\venv\Scripts\activate; python run_all.py
+
+Completed: *Run full test suite and verify outputs* (5/5)
+
+Read [](file:///c%3A/workspace/compare_report.md)
+
+## ✅ What’s delivered
+
+- Two complete Python projects: Project_A_PreChange (v1) and Project_B_PostChange (v2 with polling + v1 fallback).
+- Shared orchestration (run_all.py / run_all.sh), canonical test_data.json, metrics, and compare_report.md.
+- Automated mocks, test harnesses, logs, and results for ≥5 scenarios (normal, boundary, async, invalid, error/fallback).
+
+---
+
+## 📁 Key files
+
+| Path | Purpose |
+|------|---------|
+| cart_service_v1.py | Legacy v1 client |
+| mock_server_v1.py | v1 mock endpoint `/api/v1/checkStock` |
+| test_pre_change.py | Pre-change test runner |
+| cart_service_v2.py | v2 client w/ polling, validation, v1 fallback |
+| mock_server_v2.py | v2 mock `/api/v2/stock/availability` (sequential responses) |
+| mock_server_v1.py | Reuses v1 mock via dynamic import |
+| test_post_change.py | Post-change test runner |
+| test_data.json | Canonical test cases (shared + copied into projects) |
+| run_all.py / run_all.sh | One-click orchestration & report |
+| compare_report.md | Generated comparison summary |
+| results | Aggregated `results_pre.json`, results_post.json, `aggregated_metrics.json` |
+
+All directories include requirements.txt, `setup.sh`, `run_tests.sh`, `logs/`, results.
+
+---
+
+## 🧪 How to run
+
+**PowerShell (Windows):**
+```powershell
+python -m venv venv; .\venv\Scripts\activate; pip install -r requirements.txt; python run_all.py
+```
+
+**bash:**
+```bash
+bash run_all.sh
+```
+
+Outputs:
+- results_pre.json, results_post.json, `aggregated_metrics.json`
+- compare_report.md
+- Per-project logs under `Project_*_/logs/`
+
+---
+
+## 📊 Test results
+
+All tests pass.
+
+| Suite | Pass/Total | Notes |
+|-------|------------|-------|
+| Pre-change | 5/5 | Uses v1 only |
+| Post-change | 5/5 | Handles async `pending`, retries, and v1 fallback |
+
+compare_report.md highlights:
+- Accuracy: **100%** pre vs **100%** post
+- Latency p50/p95 (ms): pre **66.6/1767.8**, post **233.3/3344.0**
+- Fallbacks invoked (post): **1**
+- Avg retries: **0.2**, avg polls: **0.2**
+
+---
+
+## 🔧 Implementation notes
+
+- **Async handling:** `CartServiceV2` polls on `availabilityStatus=="pending"` with configurable `max_poll_attempts` and `poll_interval`.
+- **Validation:** Rejects malformed inputs (`status="error", source="validation"`).
+- **Fallback:** Dynamic import of `CartServiceV1` for resilient v2 failures (500/timeouts).
+- **Mocks:** Driven by `X-Test-Case` header; v2 supports sequential responses for polling.
+
+---
+
+## ⚠️ Limitations & rollout tips
+
+- Mocks approximate latency; no TLS/auth or webhook/eventual consistency simulation.
+- Roll out with feature flags; canary by region/warehouse group.
+- Monitor p95 latency, fallback rate, error rate; add circuit breakers and observability (status, polls, retries, fallbacks).
+
+---
+
+## ✅ Completion summary
+
+- Built both pre/post projects with mocks, tests, scripts, and shared runner.
+- Executed full workflow; all tests passing; report generated.
+- Artifacts ready for reproducible evaluation of the API migration.
+
+Made changes.
