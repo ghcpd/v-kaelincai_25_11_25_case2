@@ -1,0 +1,32 @@
+[
+  {
+    "id": "case_normal",
+    "description": "Normal case - v1 returns immediate confirmed availability",
+    "input": {"sku": "ABC123"},
+    "expected": {"http_status": 200, "parsed": {"available": true, "quantity": 12, "note": "v1"}}
+  },
+  {
+    "id": "case_zero",
+    "description": "Boundary - zero quantity",
+    "input": {"sku": "ZERO"},
+    "expected": {"http_status": 200, "parsed": {"available": false, "quantity": 0, "note":"v1"}}
+  },
+  {
+    "id": "case_error",
+    "description": "Error from v1 (500)",
+    "input": {"sku": "ERROR"},
+    "expected": {"http_status": 500, "parsed": null}
+  },
+  {
+    "id": "case_timeout",
+    "description": "High-latency leading to client timeout",
+    "input": {"sku": "TIMEOUT"},
+    "expected": {"http_status": 503, "parsed": null}
+  },
+  {
+    "id": "case_reserve",
+    "description": "Reserve threshold boundary",
+    "input": {"sku": "RESERVE"},
+    "expected": {"http_status": 200, "parsed": {"available": true, "quantity": 2, "note":"v1"}}
+  }
+]

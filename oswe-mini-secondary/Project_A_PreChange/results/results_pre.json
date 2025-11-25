@@ -1,0 +1,99 @@
+[
+  {
+    "id": "case_normal",
+    "duration": 0.00564265251159668,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "ABC123",
+        "available": true,
+        "quantity": 12,
+        "note": "v1"
+      },
+      "latency": 0.005595684051513672
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": true,
+        "quantity": 12,
+        "note": "v1"
+      }
+    }
+  },
+  {
+    "id": "case_zero",
+    "duration": 0.013610363006591797,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "ZERO",
+        "available": false,
+        "quantity": 0,
+        "note": "v1"
+      },
+      "latency": 0.013556718826293945
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": false,
+        "quantity": 0,
+        "note": "v1"
+      }
+    }
+  },
+  {
+    "id": "case_error",
+    "duration": 0.01562047004699707,
+    "ok": true,
+    "out": {
+      "http_status": 500,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://127.0.0.1:5001/api/v1/checkStock",
+      "latency": 0.015582561492919922
+    },
+    "expected": {
+      "http_status": 500,
+      "parsed": null
+    }
+  },
+  {
+    "id": "case_timeout",
+    "duration": 2.0312283039093018,
+    "ok": true,
+    "out": {
+      "http_status": 503,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=5001): Read timed out. (read timeout=2)",
+      "latency": 2.031224489212036
+    },
+    "expected": {
+      "http_status": 503,
+      "parsed": null
+    }
+  },
+  {
+    "id": "case_reserve",
+    "duration": 0.003049612045288086,
+    "ok": true,
+    "out": {
+      "http_status": 200,
+      "parsed": {
+        "sku": "RESERVE",
+        "available": true,
+        "quantity": 2,
+        "note": "v1"
+      },
+      "latency": 0.0030062198638916016
+    },
+    "expected": {
+      "http_status": 200,
+      "parsed": {
+        "available": true,
+        "quantity": 2,
+        "note": "v1"
+      }
+    }
+  }
+]

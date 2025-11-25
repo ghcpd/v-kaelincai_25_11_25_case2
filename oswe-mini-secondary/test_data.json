@@ -1,0 +1,42 @@
+[
+  {
+    "id": "case_normal",
+    "description": "Normal case: confirmed availability (v1/v2)",
+    "pre_input": {"sku":"ABC123"},
+    "post_input": {"sku":"ABC123","regionId":"ap-sg-1","warehouseGroup":"WG-2"},
+    "expected_pre": {"http_status":200,"parsed":{"available":true,"quantity":12}},
+    "expected_post": {"http_status":200,"parsed":{"available":true,"quantity":12}}
+  },
+  {
+    "id": "case_zero",
+    "description": "Boundary: zero quantity",
+    "pre_input": {"sku":"ZERO"},
+    "post_input": {"sku":"ZERO","regionId":"ap-sg-1","warehouseGroup":"WG-2"},
+    "expected_pre": {"http_status":200,"parsed":{"available":false,"quantity":0}},
+    "expected_post": {"http_status":200,"parsed":{"available":false,"quantity":0}}
+  },
+  {
+    "id": "case_pending",
+    "description": "Async/partial case: v2 returns pending then confirmed; pre can't represent async",
+    "pre_input": {"sku":"PENDING_SKU"},
+    "post_input": {"sku":"PENDING_SKU","regionId":"ap-sg-1","warehouseGroup":"WG-2"},
+    "expected_pre": {"http_status":200,"parsed":null},
+    "expected_post": {"http_status":200,"parsed":{"available":true,"quantity":5}}
+  },
+  {
+    "id": "case_invalid",
+    "description": "Invalid/malformed inputs",
+    "pre_input": {"sku":"ABC123"},
+    "post_input": {"sku":12345,"regionId":null,"warehouseGroup":"BAD"},
+    "expected_pre": {"http_status":200,"parsed":{"available":true}},
+    "expected_post": {"http_status":400,"parsed":null}
+  },
+  {
+    "id": "case_timeout",
+    "description": "High-latency / error case causing fallback or timeout",
+    "pre_input": {"sku":"TIMEOUT"},
+    "post_input": {"sku":"TIMEOUT","regionId":"ap-sg-1","warehouseGroup":"WG-2"},
+    "expected_pre": {"http_status":503,"parsed":null},
+    "expected_post": {"http_status":503,"parsed":null}
+  }
+]
